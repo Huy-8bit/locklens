@@ -53,8 +53,9 @@ welcome.
 
 - `gofmt`, `go vet`, idiomatic Go names.
 - Doc comments on exported identifiers; comments explain *why*, not *what*.
-- SQL in `backend/internal/lib/postgres/sql/` or next to its collector or store code,
-  with a comment explaining assumptions and version requirements. Schema
+- SQL only in `.sql` files: `backend/internal/targetdb/queries/<area>/` for
+  monitored servers, `backend/internal/repository/queries/<area>/` for the
+  monitoring store, never in Go files of the domain, and with a comment explaining assumptions and version requirements. Schema
   changes are new files in `backend/migrations/`; applied migrations are never edited.
 - Frontend: TypeScript strict mode, ESLint clean, accessible labels and
   keyboard support, state in the URL where it should be shareable.

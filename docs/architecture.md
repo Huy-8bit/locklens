@@ -200,13 +200,18 @@ back into it, so no package depends on another in both directions.
 
 ### Frontend
 
-The UI is a single-page app served by the Go binary from the same origin.
+The UI is a single-page app built to static files and served by nginx in the
+frontend image, which proxies `/api/` to the backend so the browser sees one
+origin; the backend serves no UI (in development, Vite does the same proxying).
 Routes put the selected target, time range, and filters in the URL. Data is
 fetched with TanStack Query; server-sent events invalidate the relevant
 queries instead of polling everything. The CSRF token is kept in memory; the
-session cookie is HttpOnly. Pages: Fleet, Target overview, Queries, Query
-detail, Blocking, Sessions, Tables, Replication, Incidents, Incident detail,
-Settings (targets, thresholds, store size), Lab guide (demo mode).
+session cookie is HttpOnly. Pages: Overview, Instances, and per instance an
+overview, Load, Queries, Activity, Replication, Alerts, and Logs; across
+instances Topology, Queries, Query detail, Performance, Optimize, Sessions,
+Blocking, Explorer, SQL, Incidents, Incident detail, and Connections;
+Account; Settings (instances, users and roles, notifications, alert rules,
+API tokens, data and storage).
 
 ### Concurrency and isolation
 
@@ -302,7 +307,7 @@ flowchart LR
     subgraph internal
         cli["cli<br/>commands, flags, exit codes"]
         config["config<br/>DSN precedence, pool settings, redaction"]
-        postgres["postgres<br/>read-only collector, doctor, SQL files"]
+        targetdb["targetdb<br/>read-only collector, doctor, SQL files"]
         model["model<br/>snapshot schema v1"]
         snapshot["snapshot<br/>atomic save, validated load"]
         report["report<br/>analysis from a snapshot"]
@@ -316,8 +321,8 @@ flowchart LR
         lab["lab, backend/cmd/locklens-lab<br/>lab scenarios"]
     end
     main --> cli
-    cli --> config & postgres & snapshot & report & render
-    postgres --> model & config & textsafe
+    cli --> config & targetdb & snapshot & report & render
+    targetdb --> model & config & textsafe
     snapshot --> model
     report --> graph & model
     render --> report & textsafe
@@ -327,7 +332,7 @@ flowchart LR
 
 | Package | Responsibility | Depends on the database? |
 | --- | --- | --- |
-| `backend/internal/transport/cli` | Cobra commands, flag validation, exit codes, signal handling, `watch` loop and backoff; `server`, `migrate`, `admin`, `incident` commands | via `postgres` / `server` |
+| `backend/internal/transport/cli` | Cobra commands, flag validation, exit codes, signal handling, `watch` loop and backoff; `server`, `migrate`, `admin`, `incident` commands | via `targetdb` / `app` |
 | `backend/internal/config` | `--dsn` / `LOCKLENS_DSN` precedence, pgx pool configuration with observer session settings, credential redaction | no |
 | `backend/internal/targetdb` | Connection pool, exclusion of LockLens' own PIDs, the activity collection queries (`queries/snapshot/*.sql`, embedded), read-only transactions, doctor checks, error hints | yes |
 | `backend/internal/domain/model` | Snapshot types: raw observations only | no |
@@ -344,7 +349,7 @@ flowchart LR
 ```mermaid
 sequenceDiagram
     participant C as caller (cli or collector)
-    participant P as postgres.Collector
+    participant P as targetdb.Collector
     participant DB as PostgreSQL
     participant R as report
     C->>P: Collect(options)
