@@ -18,7 +18,7 @@ function InstanceCard({ e }: { e: FleetEntry }) {
   const rollbacks = v('xact.rollback.per_s')
   const blocked = v('blocking.blocked_sessions')
   return (
-    <Link to={`/databases/${t.id}`} className="block rounded-xl border border-line bg-surface p-4 transition-colors hover:border-accent">
+    <Link to={`/databases/${t.id}`} className="card block p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <h2 className="truncate font-semibold">{t.name}</h2>
@@ -75,7 +75,7 @@ export default function InstancesPage() {
         subtitle={`Every PostgreSQL server LockLens monitors${env ? ` in ${env}` : ''}, as of the latest collection.`}
         actions={
           can('targets.manage') && (
-          <Link to="/settings/targets/new" className="inline-flex items-center gap-1.5 rounded-lg border border-accent-fill bg-accent-fill px-3 py-1.5 text-sm font-medium text-accent-ink">
+          <Link to="/settings/targets/new" className="btn primary">
             <Plus aria-hidden className="h-4 w-4" /> Add instance
           </Link>
           )

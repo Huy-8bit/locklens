@@ -80,7 +80,7 @@ export function SessionDetail({ s, report, instance }: { s: SnapshotSession; rep
           {s.query && <CopyButton text={s.query} />}
         </div>
         {s.query ? (
-          <div className="rounded-lg bg-surface-2 p-3">
+          <div className="code">
             <SqlText sql={formatSql(s.query)} />
           </div>
         ) : (

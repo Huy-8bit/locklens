@@ -39,7 +39,7 @@ export function AccessSetup({ id, policy }: { id: number; policy: WorkspacePolic
         <Notice>
           Use any login role without superuser, CREATEROLE, CREATEDB, or server-file privileges that can <code>SELECT</code> the tables you want to browse; it can be the monitoring role. LockLens connects with it only on demand, in read-only transactions with short timeouts, and never runs <code>COUNT(*)</code> or writes.
         </Notice>
-        <pre tabIndex={0} aria-label="Example role" className="overflow-x-auto rounded-lg bg-surface-2 p-3 font-mono text-xs text-ink-2">{`CREATE ROLE locklens_reader LOGIN PASSWORD '…';
+        <pre tabIndex={0} aria-label="Example role" className="overflow-x-auto code text-xs">{`CREATE ROLE locklens_reader LOGIN PASSWORD '…';
 GRANT USAGE ON SCHEMA public TO locklens_reader;
 GRANT SELECT ON ALL TABLES IN SCHEMA public TO locklens_reader;`}</pre>
         <Field label="Connection string of the browsing role" hint={policy.configured ? 'Leave empty to keep the stored credentials. Host, port, and database must match this instance.' : 'Same host, port, and database as this instance. Stored encrypted; never shown again.'} error={save.error instanceof Error ? save.error.message : undefined}>
@@ -282,7 +282,7 @@ export function DataGrid({ id, schema, table, pk, compactView = false }: { id: n
             {cell.value === null ? (
               <p className="italic text-muted">NULL</p>
             ) : (
-              <pre className="whitespace-pre-wrap break-words rounded-lg bg-surface-2 p-3 font-mono text-xs">
+              <pre className="whitespace-pre-wrap break-words code text-xs">
                 {(() => {
                   try {
                     const v = JSON.parse(cell.value)
@@ -503,7 +503,7 @@ function TreeItem({ active, icon, label, detail, onClick }: { active: boolean; i
         type="button"
         aria-current={active ? 'true' : undefined}
         onClick={onClick}
-        className={cx('flex w-full items-center gap-2 py-1 pr-3 pl-8 text-left text-sm hover:bg-surface-2', active && 'bg-accent-soft text-accent')}
+        className={cx('flex w-full items-center gap-2 py-1 pr-3 pl-8 text-left text-sm hover:bg-ctl-hover', active && 'is-selected font-semibold text-ink')}
       >
         {icon}
         <span className="min-w-0 flex-1 truncate font-mono text-[12.5px]">{label}</span>

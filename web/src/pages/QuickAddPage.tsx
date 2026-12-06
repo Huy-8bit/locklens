@@ -30,7 +30,7 @@ function PlanView({ plan }: { plan: SetupPlan }) {
       {plan.statements.length > 0 && (
         <div>
           <p className="mb-1 text-sm font-medium text-ink">LockLens will run these statements once, then forget the superuser connection:</p>
-          <pre tabIndex={0} aria-label="Statements LockLens will run" className="overflow-x-auto rounded-lg bg-surface-2 p-3 font-mono text-xs leading-relaxed text-ink-2">{plan.statements.map((s) => `${s};`).join('\n')}</pre>
+          <pre tabIndex={0} aria-label="Statements LockLens will run" className="overflow-x-auto code text-xs leading-relaxed">{plan.statements.map((s) => `${s};`).join('\n')}</pre>
           <p className="mt-1 text-xs text-muted">Passwords are generated and stored encrypted; they are never shown.</p>
         </div>
       )}

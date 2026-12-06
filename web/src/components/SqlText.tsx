@@ -58,7 +58,7 @@ export function CopyButton({ text, label = 'Copy' }: { text: string; label?: str
           setTimeout(() => setDone(false), 1500)
         })
       }}
-      className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs text-ink-2 hover:bg-surface-2"
+      className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-[11px] text-ink-2 hover:bg-ctl-hover"
     >
       {done ? <Check aria-hidden className="h-3.5 w-3.5" /> : <Copy aria-hidden className="h-3.5 w-3.5" />}
       {done ? 'Copied' : label}

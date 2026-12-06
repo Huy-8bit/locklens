@@ -8,7 +8,7 @@ import { StatementOptimization } from '../components/RecommendationParts'
 import { PageHeader, useNumParam } from '../components/Shell'
 import { CopyButton, formatSql, SqlText } from '../components/SqlText'
 import { TimeChart } from '../components/TimeChart'
-import { Badge, Card, ErrorBox, KeyValue, Load, Notice, Spinner, Stat } from '../components/ui'
+import { Badge, Card, ErrorBox, KeyValue, Load, Notice, Spinner, Stat, Tiles } from '../components/ui'
 import { commandColor, COMMAND_LABEL } from '../lib/commands'
 import { compact, ms, num, rate, time } from '../lib/format'
 import { bandPoints } from '../lib/insight'
@@ -53,19 +53,19 @@ function QueryDetail() {
               />
               <Card title="SQL" actions={it.query_text ? <CopyButton text={it.query_text} label="Copy SQL" /> : undefined}>
                 {it.query_text ? (
-                  <div className="max-h-96 overflow-auto rounded-lg bg-surface-2 p-3">
+                  <div className="code max-h-96">
                     <SqlText sql={formatSql(it.query_text)} />
                   </div>
                 ) : (
                   <Notice>SQL text is not collected for this instance (enable it in Settings).</Notice>
                 )}
               </Card>
-              <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+              <Tiles cols={4} className="mt-3">
                 <Stat label="Calls in range" value={compact(cur.totals.calls)} sub={cur.coverage.covered_seconds > 0 ? `${rate(cur.totals.calls / cur.coverage.covered_seconds)} on average` : undefined} />
                 <Stat label="Average time" value={ms(cur.mean_exec_ms)} sub={`before: ${ms(prev.mean_exec_ms)}`} tone={d.comparison.mean_regression ? 'warn' : undefined} />
                 <Stat label="Total time" value={ms(cur.totals.total_exec_ms)} sub={`before: ${ms(prev.totals.total_exec_ms)}`} />
                 <Stat label="Rows per call" value={cur.totals.calls ? num(cur.totals.rows / cur.totals.calls, 1) : '—'} sub={`${compact(cur.totals.rows)} rows in total`} />
-              </div>
+              </Tiles>
               {(d.comparison.mean_regression || d.comparison.volume_increase) && (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {d.comparison.mean_regression && <Badge tone="warn">Each call is {d.comparison.mean_ratio?.toFixed(1)}× slower than in the previous period</Badge>}

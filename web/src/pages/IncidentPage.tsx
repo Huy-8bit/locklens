@@ -72,10 +72,10 @@ export default function IncidentPage() {
                     <input type="checkbox" checked={includeQuery} onChange={(e) => setIncludeQuery(e.target.checked)} />
                     include SQL text in export
                   </label>
-                  <a href={exp('json')} download aria-label="Export JSON" className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-3 py-1.5 text-sm hover:bg-surface-2">
+                  <a href={exp('json')} download aria-label="Export JSON" className="btn">
                     <Download aria-hidden className="h-4 w-4" /> JSON
                   </a>
-                  <a href={exp('html')} download aria-label="Export HTML report" className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-3 py-1.5 text-sm hover:bg-surface-2">
+                  <a href={exp('html')} download aria-label="Export HTML report" className="btn">
                     <Download aria-hidden className="h-4 w-4" /> HTML report
                   </a>
                 </>

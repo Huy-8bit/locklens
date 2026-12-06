@@ -111,6 +111,7 @@ export function TimeChart(props: TimeChartProps) {
     const crit = cssVar('var(--warn-mark)')
     const mark = cssVar('var(--crit-mark)')
     const ink = cssVar('var(--ink)')
+    const mono = cssVar('var(--font-mono)')
     const span = to - from
     const colors = new Map(series.map((s) => [s.label, cssVar(s.color)]))
     const bandColor = band ? cssVar(band.color) : ''
@@ -173,6 +174,7 @@ export function TimeChart(props: TimeChartProps) {
           show: !compactAxis,
           color: muted,
           fontSize: 11,
+          fontFamily: mono,
           hideOverlap: true,
           formatter: (v: number) => fmtTime(new Date(v).toISOString(), { seconds: span < 900_000, date: span > 86_400_000 * 2 }),
         },
@@ -182,13 +184,13 @@ export function TimeChart(props: TimeChartProps) {
         min: 0,
         minInterval: integer ? 1 : undefined,
         splitNumber: 4,
-        axisLabel: { color: muted, fontSize: 11, formatter: (v: number) => format(v) },
+        axisLabel: { color: muted, fontSize: 11, fontFamily: mono, formatter: (v: number) => format(v) },
         splitLine: { lineStyle: { color: grid, width: 1 } },
       },
       series: [...bandSeries, ...visible.map((s, i) => {
         const color = cssVar(s.color)
         if (s.bars) {
-          return { name: s.label, type: 'bar', data: s.points, barMaxWidth: 8, itemStyle: { color, borderRadius: [2, 2, 0, 0] }, emphasis: { focus: 'series' } }
+          return { name: s.label, type: 'bar', data: s.points, barMaxWidth: 8, itemStyle: { color, borderRadius: 0 }, emphasis: { focus: 'series' } }
         }
         return {
           name: s.label,
@@ -396,8 +398,8 @@ function ChartModal({ label, chart, onClose }: { label: string; chart: TimeChart
     }
   }, [onClose])
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
-      <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()} className="w-full max-w-6xl rounded-2xl border border-line bg-surface p-5 shadow-2xl outline-none">
+    <div className="scrim fixed inset-0 z-50 flex items-center justify-center p-4" onClick={onClose}>
+      <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label} onClick={(e) => e.stopPropagation()} className="pop relative w-full max-w-6xl p-6 outline-none">
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="text-base font-semibold text-ink">{label}</h2>
           <div className="flex items-center gap-3">

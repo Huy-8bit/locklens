@@ -8,7 +8,7 @@ import { ConfidenceBadge } from '../components/InsightParts'
 import { RecommendationDetail, StatusBadge } from '../components/RecommendationParts'
 import { PageHeader } from '../components/Shell'
 import { tableCls, tdCls, tdNum, Th, trCls } from '../components/Table'
-import { Badge, Button, Card, Drawer, Empty, ErrorBox, KpiCard, Load, Notice, Pills, selectCls, SeverityBadge } from '../components/ui'
+import { Badge, Button, Card, Drawer, Empty, ErrorBox, KpiCard, Load, Notice, Pills, selectCls, SeverityBadge, Tiles } from '../components/ui'
 import { ago, num } from '../lib/format'
 import { changeLabel, KIND_INFO, kindInfo, STATUS_FILTERS } from '../lib/optimizer'
 import { useScope } from '../lib/scope'
@@ -78,12 +78,12 @@ export default function OptimizePage() {
           const target = d.targets.find((t) => t.target_id === rec?.target_id)
           return (
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <Tiles cols={4}>
                 <KpiCard icon={<Lightbulb />} tone={open ? 'blue' : 'green'} label="To review" value={String(open)} sub="open and accepted" />
                 <KpiCard icon={<TrendingDown />} tone="violet" label="Applied" value={String((c.applied ?? 0) + (c.verified ?? 0) + (c.no_effect ?? 0) + (c.regressed ?? 0))} sub="detected in the catalog" />
                 <KpiCard icon={<CircleCheck />} tone="green" label="Improved" value={String(c.verified ?? 0)} sub="statement faster afterwards" />
                 <KpiCard icon={<TriangleAlert />} tone={c.regressed ? 'red' : 'green'} label="Slower afterwards" value={String(c.regressed ?? 0)} sub="regressed after a change" />
-              </div>
+              </Tiles>
               {!d.parser_available && <Notice tone="warn">This build of LockLens has no SQL parser (built without cgo): only catalog-based recommendations are made.</Notice>}
               <Card title="Instances" subtitle="What the optimizer can see on each instance.">
                 <ul className="divide-y divide-line">

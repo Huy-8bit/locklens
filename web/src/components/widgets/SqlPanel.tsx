@@ -71,7 +71,7 @@ function PlanBox({ n, max }: { n: PlanNode; max: number }) {
   const detail = nodeDetail(n)
   const cond = n['Index Cond'] ?? n.Filter
   return (
-    <div className={cx('w-52 shrink-0 rounded-xl border bg-surface px-3 py-2 shadow-sm', n['Node Type'] === 'Seq Scan' ? 'border-warn/60' : 'border-line-strong')}>
+    <div className={cx('w-52 shrink-0 rounded-xl border bg-surface px-3 py-2', n['Node Type'] === 'Seq Scan' ? 'border-warn/60' : 'border-line-strong')}>
       <div className="flex items-center gap-1.5 text-sm font-semibold text-ink">
         <span aria-hidden className={cx('h-2 w-2 shrink-0 rounded-full', SCAN.test(n['Node Type']) ? 'bg-[var(--s2)]' : 'bg-[var(--s1)]')} />
         <span className="truncate">{nodeTitle(n)}</span>
@@ -140,7 +140,7 @@ export function PlanView({ result }: { result: GridResult }) {
         <div className="mt-2 flex justify-end">
           <CopyButton text={outline} />
         </div>
-        <pre tabIndex={0} aria-label="Plan as text" className="overflow-x-auto rounded-lg bg-surface-2 p-3 font-mono text-xs text-ink-2">{outline}</pre>
+        <pre tabIndex={0} aria-label="Plan as text" className="overflow-x-auto code text-xs">{outline}</pre>
       </details>
       <p className="text-xs text-muted">Estimates from EXPLAIN without ANALYZE: the statement was planned, not executed.</p>
     </div>

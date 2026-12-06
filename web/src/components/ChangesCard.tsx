@@ -224,7 +224,7 @@ export function ApiTokensCard() {
           <Notice tone="warn">
             Copy this token now; it is not shown again: <code className="select-all break-all font-mono">{secret.value}</code>
           </Notice>
-          <pre className="mt-2 overflow-x-auto rounded-lg bg-surface-2 p-3 text-xs">{usage(secret.scope, secret.value)}</pre>
+          <pre className="mt-2 overflow-x-auto code text-xs">{usage(secret.scope, secret.value)}</pre>
         </div>
       )}
       <Load q={q} label="Loading tokens">

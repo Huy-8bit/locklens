@@ -98,7 +98,7 @@ export function CommandMix({ data, onPick, active, compactView = false }: { data
           {totals.map((t) => {
             const label = COMMAND_LABEL[t.command] ?? t.command
             return (
-              <tr key={t.command} className={active === t.command ? 'bg-accent-soft' : 'border-t border-line'}>
+              <tr key={t.command} className={active === t.command ? 'is-selected' : undefined}>
                 <td className="py-1.5 pr-2">
                   {onPick ? (
                     <button type="button" onClick={() => onPick(active === t.command ? '' : t.command)} className="inline-flex items-center gap-2 text-left hover:underline" aria-pressed={active === t.command}>

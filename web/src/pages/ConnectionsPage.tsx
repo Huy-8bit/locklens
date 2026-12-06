@@ -49,7 +49,7 @@ export default function ConnectionsPage() {
                   const reserved = x.counts?.reserved_connections ?? null
                   const ratio = used !== null && max ? used / max : null
                   return (
-                    <Link key={x.target.id} to={`/databases/${x.target.id}/activity`} className="rounded-2xl border border-line bg-surface p-4 shadow-card hover:border-line-strong">
+                    <Link key={x.target.id} to={`/databases/${x.target.id}/activity`} className="card block p-4">
                       <div className="flex items-center justify-between gap-2 text-sm font-semibold text-ink">
                         <span className="truncate">{x.target.name}</span>
                         <span className="num text-xs font-medium text-ink-2">{pct(ratio, 0)}</span>

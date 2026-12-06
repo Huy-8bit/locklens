@@ -8,7 +8,7 @@ import { PageHeader } from '../components/Shell'
 import { SqlText } from '../components/SqlText'
 import { tableCls, tdCls, tdNum, Th, trCls } from '../components/Table'
 import { TimeChart } from '../components/TimeChart'
-import { Card, Delta, Empty, ErrorBox, KpiCard, Load, Meter, Pills, selectCls, Spinner } from '../components/ui'
+import { Card, Delta, Empty, ErrorBox, KpiCard, Load, Meter, Pills, selectCls, Spinner, Tiles } from '../components/ui'
 import { BlockingGraph } from '../components/widgets/BlockingGraph'
 import { SessionsTable } from '../components/widgets/SessionsTable'
 import { lagHealth, TopologyGraph } from '../components/widgets/TopologyGraph'
@@ -61,7 +61,7 @@ function Kpis({ targets, load, env, range }: { targets: FleetLiveTarget[]; load:
   const warning = open.filter((i) => i.severity === 'warning').length
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6">
+    <Tiles cols={6}>
       <KpiCard
         to="/databases"
         icon={<Database />}
@@ -105,7 +105,7 @@ function Kpis({ targets, load, env, range }: { targets: FleetLiveTarget[]; load:
         value={incidents.data ? num(openTotal) : '—'}
         sub={openTotal === 0 ? 'None open' : `${critical} critical, ${warning} warning`}
       />
-    </div>
+    </Tiles>
   )
 }
 

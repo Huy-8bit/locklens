@@ -122,7 +122,7 @@ export function RecommendationDetail({ rec, target }: { rec: Recommendation; tar
             <h3 className="text-sm font-semibold">SQL to apply</h3>
             <CopyButton text={rec.ddl} label="Copy SQL" />
           </div>
-          <pre className="max-h-48 overflow-auto rounded-lg bg-surface-2 p-3 font-mono text-xs whitespace-pre-wrap">
+          <pre className="max-h-48 overflow-auto code text-xs whitespace-pre-wrap">
             <SqlText sql={rec.ddl} />
           </pre>
           <p className="mt-1 text-xs text-muted">LockLens never runs this. Review it, test it on a copy if you can, and run it yourself (CONCURRENTLY avoids blocking writes but cannot run inside a transaction).</p>

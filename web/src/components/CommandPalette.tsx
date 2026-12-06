@@ -74,9 +74,9 @@ function Palette({ onClose }: { onClose: () => void }) {
   const Icon = { page: FileText, db: Database, incident: TriangleAlert, query: Search }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 p-4 pt-[12vh]" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label="Search" className="w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface shadow-2xl" onClick={(e) => e.stopPropagation()}>
-        <div className="flex items-center gap-2 border-b border-line px-4">
+    <div className="scrim fixed inset-0 z-50 flex items-start justify-center p-4 pt-[12vh]" onClick={onClose}>
+      <div role="dialog" aria-modal="true" aria-label="Search" className="pop relative w-full max-w-xl animate-[fadeUp_.3s_var(--ease)] overflow-hidden" onClick={(e) => e.stopPropagation()}>
+        <div className="flex items-center gap-2.5 border-b border-line-strong px-5">
           <Search aria-hidden className="h-4 w-4 text-muted" />
           <input
             ref={input}
@@ -85,7 +85,7 @@ function Palette({ onClose }: { onClose: () => void }) {
             aria-controls="palette-results"
             aria-label="Search databases, queries, incidents, pages"
             placeholder="Search databases, queries, incidents, pages…"
-            className="h-12 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-muted"
+            className="h-14 flex-1 bg-transparent text-[15px] text-ink outline-none placeholder:text-muted"
             value={term}
             onChange={(e) => {
               setTerm(e.target.value)
@@ -102,7 +102,7 @@ function Palette({ onClose }: { onClose: () => void }) {
               } else if (e.key === 'Enter') go(items[active])
             }}
           />
-          <kbd className="rounded border border-line-strong px-1.5 text-[11px] text-ink-2">Esc</kbd>
+          <kbd className="rounded-full border border-line-strong px-2 text-[11px] text-ink-2">Esc</kbd>
         </div>
         <ul id="palette-results" role="listbox" aria-label="Results" className="max-h-[55vh] overflow-y-auto p-2">
           {items.length === 0 && <li className="px-3 py-6 text-center text-sm text-muted">{t.length > 0 && t.length < 3 ? 'Type at least 3 characters to search queries.' : 'No results.'}</li>}
@@ -111,14 +111,14 @@ function Palette({ onClose }: { onClose: () => void }) {
             const first = i === 0 || items[i - 1]?.group !== it.group
             return (
               <li key={it.key} role="presentation">
-                {first && <div className="px-3 pt-2 pb-1 text-[11px] font-semibold tracking-wide text-muted uppercase">{it.group}</div>}
+                {first && <div className="label-k px-3 pt-3 pb-1">{it.group}</div>}
                 <button
                   type="button"
                   role="option"
                   aria-selected={i === active}
                   onMouseEnter={() => setActive(i)}
                   onClick={() => go(it)}
-                  className={cx('flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm', i === active ? 'bg-accent-soft text-ink' : 'text-ink-2')}
+                  className={cx('row-btn flex w-full items-center gap-3 px-3 py-2 text-sm', i === active ? 'is-selected text-ink' : 'text-ink-2')}
                 >
                   <I aria-hidden className="h-4 w-4 shrink-0 text-muted" />
                   <span className={cx('min-w-0 flex-1 truncate', it.icon === 'query' && 'font-mono text-[12.5px]')}>{it.label}</span>
