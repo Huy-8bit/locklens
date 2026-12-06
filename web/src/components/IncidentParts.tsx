@@ -14,7 +14,7 @@ import { FindingCard } from './FindingCard'
 import { seriesFrom, slot, type MetricDef } from './MetricCard'
 import { CopyButton, formatSql, SqlText } from './SqlText'
 import { TimeChart } from './TimeChart'
-import { Badge, Card, cx, ErrorBox, Notice, selectCls, Spinner, Stat } from './ui'
+import { Badge, Card, cx, ErrorBox, Notice, selectCls, Spinner, Stat, Tiles } from './ui'
 
 const MIN = 60_000
 
@@ -25,7 +25,7 @@ function Change({ label, before, after, format, sub }: { label: string; before: 
       label={label}
       value={
         <span className="inline-flex items-baseline gap-1.5">
-          <span className="text-base font-medium text-muted">{format(before)}</span>
+          <span className="text-base font-semibold text-muted">{format(before)}</span>
           <ArrowRight aria-label="to" className="h-4 w-4 self-center text-muted" />
           <span>{format(after)}</span>
         </span>
@@ -131,9 +131,9 @@ export function IncidentBrief({ incident: i, trigger, share }: { incident: Incid
           </ul>
         )}
         {trigger && (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <Tiles cols={3}>
             <KeyNumbers f={trigger} share={share} />
-          </div>
+          </Tiles>
         )}
         {info.what && <p className="text-sm text-ink-2">{info.what}</p>}
       </div>
@@ -184,7 +184,7 @@ export function StatementCard({ incident: i, trigger, statement: stmt }: { incid
         <>
           {stmt?.query_text && <CopyButton text={stmt.query_text} label="Copy SQL" />}
           {stmt && i.target_id && (
-            <Link to={`/queries/${i.target_id}/${stmt.identity_id}`} className="inline-flex items-center gap-1 rounded-lg border border-line-strong px-2.5 py-1 text-xs font-medium hover:bg-surface-2">
+            <Link to={`/queries/${i.target_id}/${stmt.identity_id}`} className="btn sm">
               Open statement <ArrowRight aria-hidden className="h-3.5 w-3.5" />
             </Link>
           )}
@@ -193,7 +193,7 @@ export function StatementCard({ incident: i, trigger, statement: stmt }: { incid
     >
       <div className="space-y-4">
         {stmt?.query_text ? (
-          <div className="max-h-72 overflow-auto rounded-lg bg-surface-2 p-3">
+          <div className="code max-h-72">
             <SqlText sql={formatSql(stmt.query_text)} />
           </div>
         ) : stmt ? (

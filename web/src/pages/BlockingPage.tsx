@@ -2,7 +2,7 @@ import { useFleetLive } from '../api/hooks'
 import { BlockingTree } from '../components/BlockingTree'
 import { PageHeader } from '../components/Shell'
 import { tableCls, tdCls, tdNum, Th, trCls } from '../components/Table'
-import { Badge, Card, Empty, Load, Stat } from '../components/ui'
+import { Badge, Card, Empty, Load, Stat, Tiles } from '../components/ui'
 import { BlockingGraph } from '../components/widgets/BlockingGraph'
 import { num, seconds } from '../lib/format'
 import { useScope } from '../lib/scope'
@@ -21,12 +21,12 @@ export default function BlockingPage() {
           const long = d.targets.flatMap((t) => (t.report?.analysis.long_transactions ?? []).map((l) => ({ t, l })))
           return (
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              <Tiles cols={4}>
                 <Stat label="Blocked sessions" value={num(s('blocked_sessions'))} tone={s('blocked_sessions') ? 'crit' : undefined} />
                 <Stat label="Root blockers" value={num(s('root_blockers'))} tone={s('root_blockers') ? 'crit' : undefined} />
                 <Stat label="Long transactions" value={num(s('long_transactions'))} tone={s('long_transactions') ? 'warn' : undefined} />
                 <Stat label="Idle in transaction" value={num(s('idle_in_transaction'))} tone={s('idle_in_transaction') ? 'warn' : undefined} />
-              </div>
+              </Tiles>
               <Card title="Blocking transactions" subtitle="Each blocker and the sessions waiting behind it">
                 <BlockingGraph targets={d.targets} />
                 {withTrees.length > 0 && (

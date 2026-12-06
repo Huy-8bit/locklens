@@ -10,7 +10,7 @@ function local(ms: number): string {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`
 }
 
-const iconBtn = 'flex h-9 w-8 items-center justify-center text-ink-2 hover:bg-surface-2 hover:text-ink disabled:cursor-not-allowed disabled:opacity-40'
+const iconBtn = 'flex h-9 w-8 items-center justify-center text-ink-2 hover:bg-ctl-hover hover:text-ink disabled:cursor-not-allowed disabled:opacity-40'
 
 /**
  * Grafana-style time controls: shift back, zoom out, shift forward, back to
@@ -80,7 +80,7 @@ export function TimeRangePicker({ compact = false }: { compact?: boolean }) {
 
   return (
     <div ref={ref} className="relative flex items-center">
-      <div className="flex items-center overflow-hidden rounded-xl border border-line bg-surface">
+      <div className="flex items-center overflow-hidden rounded-full border border-line-strong bg-field">
         {!compact && (
           <button type="button" className={iconBtn} onClick={() => setRange(shifted(range, -1), true)} aria-label="Move the time range back" title="Move back">
             <ChevronLeft aria-hidden className="h-4 w-4" />
@@ -91,7 +91,7 @@ export function TimeRangePicker({ compact = false }: { compact?: boolean }) {
           aria-haspopup="dialog"
           aria-expanded={open}
           onClick={toggle}
-          className={cx('flex h-9 items-center gap-2 px-3 text-sm font-medium text-ink hover:bg-surface-2', !compact && 'border-x border-line')}
+          className={cx('flex h-9 items-center gap-2 px-3 font-mono text-[12px] font-medium text-ink hover:bg-ctl-hover', !compact && 'border-x border-line')}
         >
           <CalendarDays aria-hidden className="h-4 w-4 text-ink-2" />
           <span className="sr-only">Time range: </span>
@@ -110,16 +110,16 @@ export function TimeRangePicker({ compact = false }: { compact?: boolean }) {
         )}
       </div>
       {history.length > 0 && (
-        <button type="button" onClick={back} className="ml-1.5 flex h-9 items-center gap-1 rounded-xl px-2 text-xs font-medium text-accent hover:bg-surface-2" title="Back to the previous range">
+        <button type="button" onClick={back} className="ml-1.5 flex h-9 items-center gap-1 rounded-full px-3 text-xs font-bold text-ink hover:bg-ctl-hover" title="Back to the previous range">
           <Undo2 aria-hidden className="h-4 w-4" />
           {!compact && 'Back'}
         </button>
       )}
       {open && (
-        <div role="dialog" aria-label="Choose a time range" className={cx('absolute top-11 z-40 w-[22rem] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-line bg-surface p-4 shadow-xl', compact ? 'left-0' : 'right-0')}>
+        <div role="dialog" aria-label="Choose a time range" className={cx('pop absolute top-11 z-40 w-[22rem] max-w-[calc(100vw-1.5rem)] animate-[fadeUp_.3s_var(--ease)] p-4', compact ? 'left-0' : 'right-0')}>
           <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] gap-4">
             <div>
-              <p className="mb-1.5 text-xs font-semibold tracking-wide text-muted uppercase">Quick ranges</p>
+              <p className="label-k mb-1.5">Quick ranges</p>
               <ul className="space-y-0.5">
                 {RANGES.map((r) => (
                   <li key={r.value}>
@@ -129,7 +129,8 @@ export function TimeRangePicker({ compact = false }: { compact?: boolean }) {
                         setRange(r.value)
                         setOpen(false)
                       }}
-                      className={cx('w-full rounded-lg px-2 py-1.5 text-left text-sm hover:bg-surface-2', range === r.value ? 'bg-accent-soft font-medium text-accent' : 'text-ink')}
+                      aria-current={range === r.value ? 'true' : undefined}
+                      className={cx('menu-item', range === r.value && '!bg-action font-bold !text-white')}
                     >
                       {r.label}
                     </button>
@@ -138,17 +139,17 @@ export function TimeRangePicker({ compact = false }: { compact?: boolean }) {
               </ul>
             </div>
             <form onSubmit={apply} className="space-y-2">
-              <p className="mb-1.5 text-xs font-semibold tracking-wide text-muted uppercase">Absolute range</p>
+              <p className="label-k mb-1.5">Absolute range</p>
               <label className="block text-xs text-ink-2">
                 From
-                <input type="datetime-local" required value={fromText} max={local(now)} onChange={(e) => setFromText(e.target.value)} className="mt-0.5 block w-full rounded-lg border border-line-strong bg-surface px-2 py-1.5 text-sm text-ink" />
+                <input type="datetime-local" required value={fromText} max={local(now)} onChange={(e) => setFromText(e.target.value)} className="field mt-0.5 block" />
               </label>
               <label className="block text-xs text-ink-2">
                 To
-                <input type="datetime-local" required value={toText} max={local(now)} onChange={(e) => setToText(e.target.value)} className="mt-0.5 block w-full rounded-lg border border-line-strong bg-surface px-2 py-1.5 text-sm text-ink" />
+                <input type="datetime-local" required value={toText} max={local(now)} onChange={(e) => setToText(e.target.value)} className="field mt-0.5 block" />
               </label>
               {error && <p className="text-xs text-crit">{error}</p>}
-              <button type="submit" className="w-full rounded-lg bg-accent-fill px-3 py-1.5 text-sm font-semibold text-accent-ink hover:opacity-95">
+              <button type="submit" className="btn primary w-full">
                 Apply
               </button>
             </form>

@@ -8,23 +8,28 @@ environment on one screen; every card leads to a page with the detail.
 
 - **Sidebar**, grouped by task: Overview, Databases, Topology; **Workload**
   (Queries, Performance, Sessions, Blocking, Connections); **Investigate** (Optimize, Explorer, SQL
-  Editor); **Respond** (Incidents, with the number of open incidents). Settings
-  sits at the bottom with a one-line **system status** (monitoring, collectors,
-  store) that expands into details, from `GET /api/v1/system`. Open incidents
-  are not a system problem; they have their own badge. Below 1024 px the
-  sidebar becomes a menu.
+  Editor); **Respond** (Incidents, with the number of open incidents). Each
+  group folds with its "+" title. Settings sits at the bottom with a one-line
+  **system status** (monitoring, collectors, store) that expands into details,
+  from `GET /api/v1/system`, and the **theme** switch (system, light, dark).
+  Open incidents are not a system problem; they have their own badge. The
+  round button on the sidebar's edge collapses it to icons (names come back as
+  tooltips); folded groups and the collapsed sidebar are remembered per
+  browser. Below 1024 px the sidebar becomes a menu.
 - **Top bar**: search (⌘K / Ctrl+K) over pages, databases, open incidents, and
   statement text; the **environment** selector; the **time range**; the
-  **Live** switch (a pill: green and pulsing while live, grey when paused); notifications (open incidents); and the account menu with the
-  signed-in user and their role, the theme switch, Account, Settings
-  (administrators), and sign-out.
+  **Live** switch (a pill: blue with a pulsing dot while live, plain when
+  paused); notifications (open incidents); and the account menu with the
+  signed-in user and their role, Account, Settings (administrators), and
+  sign-out.
 - **Roles**: the sidebar and pages show only what the role can use. Viewers do
   not see the SQL Editor or Settings, and see table structure but not rows;
   operators see everything except Settings. The server enforces the same rules. Below
   768 px the environment and time range move to a bar under the top bar.
 - **Environment**: every instance has an environment label (`production`,
   `staging`, `lab`, … default `default`). Fleet pages show the instances of the
-  selected environment, or all of them.
+  selected environment, or all of them. Switching it plays a short transition
+  and reloads the page in the new environment.
 - **Time range**: every history chart and table follows one range, chosen in
   the top bar like in Grafana: quick ranges (15 minutes, 1 hour (default), 6
   hours, 24 hours, 7 days) or an absolute window (from–to, at most 31 days),
@@ -125,8 +130,11 @@ collection time; the text itself is stored only when SQL text collection is on.
 - Controls are native elements with labels; tables have captions; dialogs,
   panels, and the search palette close with Escape and return focus.
 - Light and dark themes are chosen values, not an automatic inversion; the
-  choice is remembered per browser. Motion is disabled under
-  `prefers-reduced-motion`.
+  choice (system, light, or dark) is remembered per browser. A new theme
+  spreads as a circle from the switch. Behind the panels a soft gradient
+  drifts and leans towards the mouse. Under `prefers-reduced-motion` the
+  theme and environment change without transitions and the background stays
+  still.
 - Pages are checked with axe-core (including color contrast) in unit tests and
   in the browser E2E suite, and screenshot-checked at 1600 px and 390 px in
   both themes.

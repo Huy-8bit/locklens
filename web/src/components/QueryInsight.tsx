@@ -171,7 +171,7 @@ export function PlansCard({ targetId, qid, serverMajor, hasText }: { targetId: n
           </ul>
         )}
         {viewing !== null && (
-          <div className="rounded-lg bg-surface-2 p-3">
+          <div className="code">
             {plan.error && <ErrorBox error={plan.error} />}
             {plan.data && (
               <>

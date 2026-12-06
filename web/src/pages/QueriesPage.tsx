@@ -5,7 +5,7 @@ import { CommandMix, CommandsChart } from '../components/Commands'
 import { SectionHeader, useNumParam } from '../components/Shell'
 import { SqlText } from '../components/SqlText'
 import { Pager, tableCls, tdCls, tdNum, Th, trCls } from '../components/Table'
-import { Badge, Card, Empty, inputCls, Load, Notice, Stat } from '../components/ui'
+import { Badge, Card, Empty, inputCls, Load, Notice, Stat, Tiles } from '../components/ui'
 import { commandColor, COMMAND_LABEL, COMMANDS } from '../lib/commands'
 import { compact, ms, num, pct, rate, seconds } from '../lib/format'
 import { useRange } from '../lib/scope'
@@ -64,13 +64,13 @@ export default function QueriesPage() {
           const covered = c.coverage.covered_seconds
           return (
             <div className="space-y-3">
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+              <Tiles cols={5}>
                 <Stat label="Executions" value={compact(calls)} sub={`${num(statements)} distinct statements`} />
                 <Stat label="Average per second" value={covered > 0 ? rate(calls / covered, '') : '—'} sub="over the selected range" />
                 <Stat label="Total execution time" value={ms(time)} sub="includes time waiting" />
                 <Stat label="Average per query" value={ms(calls ? time / calls : null)} sub="mean over all executions" />
                 <Stat label="Data coverage" value={pct(c.coverage.window_seconds ? covered / c.coverage.window_seconds : null, 0)} sub={`${num(c.coverage.collections)} samples${c.coverage.resets ? ` · ${c.coverage.resets} resets` : ''}${c.coverage.evicted_entries ? ` · ${num(c.coverage.evicted_entries)} evicted` : ''}`} />
-              </div>
+              </Tiles>
               <div className="grid gap-3 xl:grid-cols-2">
                 <Card title="How each type of query runs over time" subtitle={c.monitoring_hidden ? `Statements of the monitoring role ${c.monitoring_user} are hidden.` : 'Including the monitoring role.'}>
                   <CommandsChart data={c} height={260} />
@@ -104,7 +104,7 @@ export default function QueriesPage() {
                 type="button"
                 aria-pressed={st.command === cmd}
                 onClick={() => set({ command: cmd })}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs ${st.command === cmd ? 'border-accent bg-accent-soft text-accent' : 'border-line-strong text-ink-2 hover:text-ink'}`}
+                className="chip"
               >
                 {cmd && <span aria-hidden className="h-2 w-2 rounded-sm" style={{ background: commandColor(cmd) }} />}
                 {cmd ? (COMMAND_LABEL[cmd] ?? cmd).replace(/ \(.*\)/, '') : 'All types'}

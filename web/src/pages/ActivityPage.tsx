@@ -7,7 +7,7 @@ import { SectionHeader, useNumParam } from '../components/Shell'
 import { SessionDetail, stateTone } from '../components/widgets/SessionsTable'
 import { SqlText } from '../components/SqlText'
 import { tableCls, tdCls, tdNum, Th, trCls } from '../components/Table'
-import { Badge, Card, Drawer, Empty, inputCls, Load, Notice, Segmented, Stat } from '../components/ui'
+import { Badge, Card, Drawer, Empty, inputCls, Load, Notice, Segmented, Stat, Tiles } from '../components/ui'
 import { ago, ageOf, num, seconds, time } from '../lib/format'
 
 type Filter = 'all' | 'active' | 'idle_tx' | 'waiting'
@@ -48,13 +48,13 @@ export default function ActivityPage() {
               <p className="text-xs text-muted">
                 Observed {ago(d.observed_at)} ({time(d.observed_at)}){d.source === 'stored' ? ' · from the store: the instance is not connected right now' : ''}
               </p>
-              <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+              <Tiles cols={5}>
                 <Stat label="Client sessions" value={num(c?.client_total)} sub={c ? `${num(c.used_connections)} of ${num(c.max_connections)} connections used` : undefined} />
                 <Stat label="Running queries" value={num(c?.active)} />
                 <Stat label="Idle in transaction" value={num(c ? c.idle_in_transaction + c.idle_in_transaction_aborted : null)} tone={c && c.idle_in_transaction > 0 ? 'warn' : undefined} sub="holding a transaction open" />
                 <Stat label="Waiting for a lock" value={num(c?.waiting_lock)} tone={c && c.waiting_lock > 0 ? 'crit' : undefined} />
                 <Stat label="Blocked sessions" value={num(sum.blocked_sessions)} tone={sum.blocked_sessions > 0 ? 'crit' : undefined} sub={`${num(sum.root_blockers)} root blocker(s)`} />
-              </div>
+              </Tiles>
               {d.report.snapshot.warnings.some((w) => w.code === 'restricted_visibility') && <Notice tone="warn">Some sessions are hidden from the monitoring role (grant pg_read_all_stats for full detail).</Notice>}
               {d.report.analysis.components.length > 0 && (
                 <Card title="Who is blocking whom" subtitle="From pg_blocking_pids(): each root blocker and the sessions waiting behind it">

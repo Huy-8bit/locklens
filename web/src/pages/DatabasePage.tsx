@@ -8,7 +8,7 @@ import { ChangesCard } from '../components/ChangesCard'
 import { MetricCard, slot } from '../components/MetricCard'
 import { PageHeader, useNumParam } from '../components/Shell'
 import { SqlText } from '../components/SqlText'
-import { Badge, Card, cx, ErrorBox, Load, Meter, Notice, SeverityBadge, Spinner, Stat, StateBadge } from '../components/ui'
+import { Badge, Card, ErrorBox, Load, Meter, Notice, SeverityBadge, Spinner, Stat, StateBadge, Tiles } from '../components/ui'
 import { ChangeMarkers } from '../lib/changes'
 import { commandColor, COMMAND_LABEL } from '../lib/commands'
 import { ageOf, bytes, compact, ms, num, pct, rate, seconds } from '../lib/format'
@@ -52,18 +52,18 @@ function Kpis({ o }: { o: OverviewResponse }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-        <div className="rounded-xl border border-line bg-surface px-4 py-3">
-          <div className="flex items-center gap-1.5 text-xs font-medium text-muted">
+      <Tiles cols={6}>
+        <div className="tile">
+          <div className="k flex items-center gap-1.5">
             <Users aria-hidden className="h-3.5 w-3.5" />
             Connections
           </div>
-          <div className="mt-1 text-2xl font-semibold tracking-tight">
+          <div className="v">
             {num(used)}
-            <span className="text-base font-normal text-muted"> / {num(max)}</span>
+            <span className="text-base font-semibold text-muted"> / {num(max)}</span>
           </div>
           <Meter value={used} max={max} tone={usageTone} />
-          <div className="mt-1 text-xs text-muted">{pct(usage, 0)} of available slots</div>
+          <div className="s">{pct(usage, 0)} of available slots</div>
         </div>
         <Stat
           icon={<Activity aria-hidden className="h-3.5 w-3.5" />}
@@ -75,15 +75,15 @@ function Kpis({ o }: { o: OverviewResponse }) {
         <Stat icon={<Timer aria-hidden className="h-3.5 w-3.5" />} label="Oldest transaction" value={oldest === null ? 'none' : seconds(oldest)} tone={oldest !== null && oldest > 300 ? 'warn' : undefined} sub={`${num(v('transactions.long'))} long-running`} />
         <Stat icon={<Zap aria-hidden className="h-3.5 w-3.5" />} label="Queries/s" value={rate(calls, '')} sub={calls && execMs !== null ? `avg ${ms(execMs / calls)}` : 'pg_stat_statements'} />
         <Stat icon={<Gauge aria-hidden className="h-3.5 w-3.5" />} label={standby ? 'Replay delay' : 'Replica lag'} value={bytes(lag)} sub={standby ? 'not yet replayed' : 'largest standby'} />
-      </div>
-      <dl className="mt-3 grid grid-cols-2 divide-line rounded-xl border border-line bg-surface sm:grid-cols-3 sm:divide-x xl:grid-cols-6">
+      </Tiles>
+      <Tiles cols={6} className="mt-3">
         {secondary.map((x) => (
-          <div key={x.label} title={x.title} className="px-4 py-2.5">
-            <dt className="text-xs text-muted">{x.label}</dt>
-            <dd className="num text-base font-semibold text-ink">{x.value}</dd>
+          <div key={x.label} title={x.title} className="tile !py-3">
+            <div className="k">{x.label}</div>
+            <div className="v sm">{x.value}</div>
           </div>
         ))}
-      </dl>
+      </Tiles>
     </>
   )
 }
@@ -287,9 +287,6 @@ export default function DatabasePage() {
   const tg = t.data
   return (
     <>
-      <Link to="/databases" className="mb-2 inline-flex items-center gap-1 text-sm text-accent hover:underline">
-        ← Databases
-      </Link>
       <PageHeader
         title={
           <span className="flex flex-wrap items-center gap-2">
@@ -299,24 +296,23 @@ export default function DatabasePage() {
         subtitle={[tg.description, `${tg.host}:${tg.port}/${tg.database}`, tg.status.server_version ? `PostgreSQL ${tg.status.server_version}` : null, tg.status.is_standby === null ? null : tg.status.is_standby ? 'standby' : 'primary', tg.environment].filter(Boolean).join(' · ')}
         actions={
           <>
-            <Link to={`/explorer/${id}`} className="rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-sm font-medium text-ink hover:bg-surface-2">
+            <Link to={`/explorer/${id}`} className="btn">
               Explore data
             </Link>
             {can('workspace.sql') && (
-              <Link to={`/sql/${id}`} className="rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-sm font-medium text-ink hover:bg-surface-2">
+              <Link to={`/sql/${id}`} className="btn">
                 SQL editor
               </Link>
             )}
           </>
         }
       />
-      <nav aria-label="Instance views" className="mb-5 flex gap-1 overflow-x-auto border-b border-line">
+      <nav aria-label="Instance views" className="tabs mb-5">
         {TABS.map(([path, label]) => (
           <NavLink
             key={path}
             to={path ? `/databases/${id}/${path}` : `/databases/${id}`}
             end
-            className={({ isActive }) => cx('-mb-px whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium', isActive ? 'border-accent text-ink' : 'border-transparent text-muted hover:text-ink')}
           >
             {label}
           </NavLink>

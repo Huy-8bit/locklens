@@ -12,7 +12,7 @@ import { useCan } from '../auth'
 import { AlertingCard } from '../components/AlertingCard'
 import { ThresholdsForm } from '../components/ThresholdsForm'
 import { tableCls, tdCls, tdNum, Th, trCls } from '../components/Table'
-import { Badge, Button, Card, Confirm, cx, Empty, ErrorBox, Load, StateBadge } from '../components/ui'
+import { Badge, Button, Card, Confirm, Empty, ErrorBox, Load, StateBadge } from '../components/ui'
 import { ago, bytes, compact, seconds } from '../lib/format'
 
 function Targets() {
@@ -24,7 +24,7 @@ function Targets() {
       pad={false}
       subtitle="Connection strings are encrypted and never shown again."
       actions={
-        <Link to="/settings/targets/new" className="inline-flex items-center gap-1.5 rounded-lg border border-accent-fill bg-accent-fill px-3 py-1.5 text-sm font-medium text-accent-ink">
+        <Link to="/settings/targets/new" className="btn primary">
           <Plus aria-hidden className="h-4 w-4" /> Add instance
         </Link>
       }
@@ -68,7 +68,7 @@ function Targets() {
                       <td className={tdCls}>{t.query_text_enabled ? <Badge tone="good">collected</Badge> : <Badge>off</Badge>}</td>
                       <td className={`${tdCls} text-right`}>
                         <div className="flex justify-end gap-1">
-                          <Link to={`/settings/targets/${t.id}`} className="rounded-lg border border-line-strong px-2 py-1 text-xs hover:bg-surface-2">
+                          <Link to={`/settings/targets/${t.id}`} className="btn sm">
                             Edit
                           </Link>
                           <Button size="sm" variant="danger" onClick={() => setPending({ t, purge: false })}>
@@ -327,12 +327,7 @@ export default function SettingsPage() {
                 <NavLink
                   to={x.id ? `/settings/${x.id}` : '/settings'}
                   end
-                  className={({ isActive }) =>
-                    cx(
-                      'flex items-center gap-2.5 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium [&>svg]:h-4 [&>svg]:w-4',
-                      isActive ? 'bg-accent-soft font-semibold text-ink [&>svg]:text-accent' : 'text-ink-2 hover:bg-surface-2 hover:text-ink',
-                    )
-                  }
+                  className="nav-item whitespace-nowrap [&>svg]:stroke-[1.75]"
                 >
                   {x.icon}
                   {x.label}

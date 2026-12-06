@@ -87,7 +87,7 @@ export function LoadPanel({ targetId, range, title = 'Database load', subtitle, 
       actions={
         <div className="flex flex-wrap items-center gap-2">
           {cls && (
-            <button type="button" onClick={() => setCls('')} className="inline-flex items-center gap-1 rounded-lg bg-accent-soft px-2 py-1 text-xs font-medium text-accent" aria-label={`Remove the ${classInfo(cls).label} filter`}>
+            <button type="button" onClick={() => setCls('')} className="chip" aria-pressed="true" aria-label={`Remove the ${classInfo(cls).label} filter`}>
               {classInfo(cls).label} <X aria-hidden className="h-3.5 w-3.5" />
             </button>
           )}

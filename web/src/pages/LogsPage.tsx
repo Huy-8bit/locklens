@@ -56,7 +56,7 @@ function Setup({ d, now }: { d: LogSummary; now: number }) {
             </li>
             <li>On the database host, run the agent with the token and the log directory:</li>
           </ol>
-          <pre className="overflow-x-auto rounded-lg bg-surface-2 p-3 text-xs">{`LOCKLENS_AGENT_TOKEN=llk_... locklens agent \\
+          <pre className="overflow-x-auto code text-xs">{`LOCKLENS_AGENT_TOKEN=llk_... locklens agent \\
   --server ${window.location.origin} \\
   --log /var/lib/postgresql/data/log --state-dir /var/lib/locklens-agent`}</pre>
         </div>
@@ -149,7 +149,7 @@ function Statements({ d, onOpen }: { d: LogSummary; onOpen: (s: LogStatement) =>
 
 function PlanText({ plan }: { plan: unknown }) {
   const text = typeof plan === 'string' ? plan : JSON.stringify(plan, null, 2)
-  return <pre className="max-h-96 overflow-auto rounded-lg bg-surface-2 p-3 text-xs">{text}</pre>
+  return <pre className="max-h-96 overflow-auto code text-xs">{text}</pre>
 }
 
 function StatementDrawer({ id, s, onClose }: { id: number; s: LogStatement | null; onClose: () => void }) {

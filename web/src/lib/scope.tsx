@@ -124,6 +124,19 @@ function load(): { env: string; range: Range; live: boolean } {
   }
 }
 
+/**
+ * Stores the environment at once, without a render: switching environments
+ * reloads the page (the warp scene), and the next page reads it from here.
+ */
+export function persistEnv(env: string) {
+  try {
+    const v = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Record<string, unknown>
+    localStorage.setItem(KEY, JSON.stringify({ ...v, env }))
+  } catch {
+    // storage unavailable: the choice cannot outlive the page
+  }
+}
+
 const Ctx = createContext<Scope | null>(null)
 
 export function ScopeProvider({ children }: { children: ReactNode }) {
